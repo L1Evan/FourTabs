@@ -9,7 +9,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: DefaultTabController(
-        length: 3,
+        length: 4,
         child: _TabsNonScrollableDemo(),
       ),
     );
@@ -42,7 +42,7 @@ class __TabsNonScrollableDemoState extends State<_TabsNonScrollableDemo>
     super.initState();
     _tabController = TabController(
       initialIndex: 0,
-      length: 3,
+      length: 4,
       vsync: this,
     );
     _tabController.addListener(() {
@@ -63,7 +63,7 @@ class __TabsNonScrollableDemoState extends State<_TabsNonScrollableDemo>
   Widget build(BuildContext context) {
     // For the To do task hint: consider defining the widget and name of the
     // tabs here
-    final tabs = ['Tab 1', 'Tab 2', 'Tab 3'];
+    final tabs = ['Tab 1', 'Tab 2', 'Tab 3', 'Tab 4'];
 
     return Scaffold(
       appBar: AppBar(
@@ -80,12 +80,110 @@ class __TabsNonScrollableDemoState extends State<_TabsNonScrollableDemo>
       body: TabBarView(
         controller: _tabController,
         children: [
-          // hint for the to do task: Considering creating the different for
-          // different tabs
-          for (final tab in tabs)
-            Center(
-              child: Text(tab),
+          // Tab 1: Alert Dialog
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  tabs[0],
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text('Alert Dialog'),
+                          content: Text('This is a simple alert dialog!'),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text('OK'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: Text('Show Alert Dialog'),
+                ),
+              ],
             ),
+          ),
+          // Tab 2: Image Widget with Input
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  tabs[1],
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                SizedBox(height: 20),
+                Image.network(
+                  'https://i.guim.co.uk/img/media/857009e2686b287355b4ad83146fdd40590ca109/120_0_1800_1080/master/1800.jpg?width=465&dpr=1&s=none&crop=none',
+                  width: 150,
+                  height: 150,
+                ),
+                SizedBox(height: 20),
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Enter text here',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Tab 3: Button Widget with Snackbar
+          Center(
+            child: ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Button pressed in ${tabs[2]} tab!'),
+                  ),
+                );
+              },
+              child: Text('Click me'),
+            ),
+          ),
+          // Tab 4: ListView with Cards
+          ListView(
+            children: [
+              Card(
+                margin: EdgeInsets.all(8),
+                child: ListTile(title: Text('Item 1')),
+              ),
+              Card(
+                margin: EdgeInsets.all(8),
+                child: ListTile(title: Text('Item 2')),
+              ),
+              Card(
+                margin: EdgeInsets.all(8),
+                child: ListTile(title: Text('Item 3')),
+              ),
+              Card(
+                margin: EdgeInsets.all(8),
+                child: ListTile(title: Text('Item 4')),
+              ),
+            ],
+          ),
         ],
       ),
     );
